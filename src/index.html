@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sakura.css/css/sakura.css" type="text/css">
     <script type="module" src="./app.js"></script>
     <title>Fragments UI</title>
 </head>
@@ -15,9 +16,17 @@
 
     <section hidden id="user">
         <h2>Hello <span class="username"></span>!</h2>
+        <form id="create-fragment-form">
+            <label for="fragment-text">Create a text fragment</label>
+            <textarea id="fragment-text" name="text" rows="5" required></textarea>
+            <button type="submit">Create fragment</button>
+            <p id="fragment-status" role="status" aria-live="polite"></p>
+        </form>
     </section>
 
     <button id="signOut">Log out</button>
+
+
 
 </body>
 
