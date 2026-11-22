@@ -1,0 +1,10 @@
+.github/
+.parcel-cache/
+node_modules/
+dist/
+.env
+.gitignore
+Dockerfile
+.dockerignore
+git*
+prettier*
