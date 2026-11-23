@@ -42,3 +42,14 @@ export async function createUserFragment(user, type, content) {
 
   return res.json();
 }
+
+export async function getFragmentAs(user, id, accept = 'text/html') {
+  const fragmentsUrl = new URL(`/v1/fragments/${encodeURIComponent(id)}`, apiUrl);
+  const res = await fetch(fragmentsUrl, {
+    headers: { ...user.authorizationHeaders(), Accept: accept },
+  });
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`);
+  }
+  return res.text();
+}

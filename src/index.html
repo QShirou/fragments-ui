@@ -44,6 +44,17 @@
 
     <hr>
 
+    <section hidden id="convert-section">
+        <h3>Convert Markdown to HTML</h3>
+        <input type="text" id="convert-id" placeholder="Fragment ID" size="40" />
+        <button type="button" id="convert-btn">Convert to HTML</button>
+        <p id="convert-status"></p>
+        <pre id="convert-output"></pre> <!--Display raw converted HTML text-->
+        <iframe id="convert-preview" sandbox title="HTML preview" hidden></iframe>
+    </section>
+
+    <hr>
+
     <!--Section for displaying user's fragments after log in-->
     <section hidden id="fragments">
         <h2>Your fragments</h2>

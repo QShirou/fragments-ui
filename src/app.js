@@ -2,7 +2,7 @@
 
 import { signIn, getUser, signOut } from './auth';
 
-import { createUserFragment, getUserFragments } from './api';
+import { createUserFragment, getUserFragments, getFragmentAs } from './api';
 
 // Render the list of user fragments within the given container.
   function renderFragments(container, fragments) {
@@ -38,6 +38,11 @@ async function init() {
   const inputArea = document.querySelector('#fragment-input');
   const displayFragments = document.querySelector('#fragments');
   const fragmentList = document.querySelector('#fragment-list');
+  const convertId = document.querySelector('#convert-id');
+  const convertBtn = document.querySelector('#convert-btn');
+  const convertStatus = document.querySelector('#convert-status');
+  const convertOutput = document.querySelector('#convert-output');
+  const convertPreview = document.querySelector('#convert-preview');
 
   // Wire up event handlers to deal with login and logout.
   loginBtn.onclick = () => {
@@ -61,6 +66,9 @@ async function init() {
 
   // Show the list of fragments once the user is logged in
   displayFragments.hidden = false;
+
+  // Show the markdown converter once user is ,logged in
+  document.querySelector('#convert-section').hidden = false;
 
   // Render an empty list of fragments until we can fetch them from the API
   renderFragments(fragmentList, []);
@@ -138,6 +146,27 @@ async function init() {
     }
   });
 
+    convertBtn.addEventListener('click', async () => {
+    const id = convertId.value.trim();
+    if (!id) {
+      convertStatus.textContent = 'Enter a fragment ID first.';
+      return;
+    }
+
+    convertStatus.textContent = 'Converting...';
+    convertOutput.textContent = '';
+    convertPreview.hidden = true;
+
+    try {
+      const html = await getFragmentAs(user, id, 'text/html');
+      convertOutput.textContent = html;
+      convertPreview.srcdoc = html;
+      convertPreview.hidden = false;
+      convertStatus.textContent = 'Converted.';
+    } catch (err) {
+      convertStatus.textContent = `Unable to convert: ${err.message}`;
+    }
+  });
 }
 
 // Wait for the DOM to be ready, then start the app
