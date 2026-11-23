@@ -8,3 +8,4 @@ Dockerfile
 .dockerignore
 git*
 prettier*
+hello.html

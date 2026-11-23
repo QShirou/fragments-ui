@@ -4,6 +4,28 @@ import { signIn, getUser, signOut } from './auth';
 
 import { createUserFragment, getUserFragments } from './api';
 
+// Render the list of user fragments within the given container.
+  function renderFragments(container, fragments) {
+  container.replaceChildren(); // clear the old list
+
+  if (!fragments.length) {
+    container.textContent = 'No fragments yet. Create one above!';
+    return;
+  }
+
+  for (const fragment of fragments) {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = `${fragment.id} (${fragment.type})`;
+
+    const pre = document.createElement('pre');
+    pre.textContent = JSON.stringify(fragment, null, 2);
+
+    details.append(summary, pre);
+    container.append(details);
+  }
+}
+
 async function init() {
   // Get our UI elements
   const userSection = document.querySelector('#user');
@@ -14,6 +36,8 @@ async function init() {
   const fragmentStatus = document.querySelector('#fragment-status');
   const typeSelect = document.querySelector('#fragment-type');
   const inputArea = document.querySelector('#fragment-input');
+  const displayFragments = document.querySelector('#fragments');
+  const fragmentList = document.querySelector('#fragment-list');
 
   // Wire up event handlers to deal with login and logout.
   loginBtn.onclick = () => {
@@ -35,6 +59,12 @@ async function init() {
   // Update the UI to welcome the user
   userSection.hidden = false;
 
+  // Show the list of fragments once the user is logged in
+  displayFragments.hidden = false;
+
+  // Render an empty list of fragments until we can fetch them from the API
+  renderFragments(fragmentList, []);
+
   // Show the user's username
   userSection.querySelector('.username').innerText = user.username;
 
@@ -43,7 +73,8 @@ async function init() {
   logoutBtn.disabled = false;
 
   try {
-    const result = await getUserFragments(user);
+    const result = await getUserFragments(user, {expand: true});
+    renderFragments(fragmentList, result.fragments);
     console.log('User fragments returned by GET:', result.fragments);
   } catch (err) {
     console.error('Unable to load user fragments', { err });
@@ -87,6 +118,7 @@ async function init() {
 
       try {
         const refreshed = await getUserFragments(user, { expand: true });
+        renderFragments(fragmentList, refreshed.fragments);
         const savedFragment = refreshed.fragments.find(({ id }) => id === created.fragment.id);
         if (!savedFragment) {
           throw new Error('The created fragment was not found in the refreshed fragment list.');
@@ -105,6 +137,7 @@ async function init() {
       submitButton.disabled = false;
     }
   });
+
 }
 
 // Wait for the DOM to be ready, then start the app

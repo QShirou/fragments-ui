@@ -12,7 +12,7 @@
 <body>
     <h1>Fragments UI Testing App</h1>
 
-    <button id="login">Login</button>
+    <button id="login">Login</button> <button id="signOut">Log out</button>
 
     <section hidden id="user">
         <h2>Hello <span class="username"></span>!</h2>
@@ -33,14 +33,22 @@
                 <button id="create-fragment" type="submit">Create Fragment</button>
             </div>
 
-            <!-- <textarea id="fragment-text" name="text" rows="5" required></textarea>
+            <!-- Previous textbox
+            <textarea id="fragment-text" name="text" rows="5" required></textarea>
             <button id="create-fragment" type="submit">Create fragment</button>
             <p id="fragment-status" role="status" aria-live="polite"></p> -->
+
             <p id="fragment-status" role="status" aria-live="polite"></p>
         </form>
     </section>
 
-    <button id="signOut">Log out</button>
+    <hr>
+
+    <!--Section for displaying user's fragments after log in-->
+    <section hidden id="fragments">
+        <h2>Your fragments</h2>
+        <div id="fragment-list"></div>
+    </section>
 
 </body>
 
