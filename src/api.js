@@ -2,12 +2,14 @@
 
 // Fragments microservice API to use, defaults to localhost:8080 if not set in env
     const apiUrl = process.env.API_URL || 'http://localhost:8080';
+    //const apiUrl = 'http://localhost:8080';
 
 /**
  * Get the user's fragments. Pass { expand: true } to get full metadata
  * objects instead of just ids.
  */
 export async function getUserFragments(user, { expand = false } = {}) {
+  console.log('apiUrl:', apiUrl);
   console.log('Requesting user fragments data...');
   const fragmentsUrl = new URL('/v1/fragments', apiUrl);
   if (expand) {
@@ -26,12 +28,12 @@ export async function getUserFragments(user, { expand = false } = {}) {
   return res.json();
 }
 
-export async function createUserFragment(user, text) {
+export async function createUserFragment(user, type, content) {
   const fragmentsUrl = new URL('/v1/fragments', apiUrl);
   const res = await fetch(fragmentsUrl, {
     method: 'POST',
-    headers: user.authorizationHeaders('text/plain'),
-    body: text,
+    headers: user.authorizationHeaders(type),
+    body: content,
   });
 
   if (!res.ok) {

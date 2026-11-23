@@ -12,6 +12,8 @@ async function init() {
   const fragmentForm = document.querySelector('#create-fragment-form');
   const fragmentText = document.querySelector('#fragment-text');
   const fragmentStatus = document.querySelector('#fragment-status');
+  const typeSelect = document.querySelector('#fragment-type');
+  const inputArea = document.querySelector('#fragment-input');
 
   // Wire up event handlers to deal with login and logout.
   loginBtn.onclick = () => {
@@ -48,14 +50,39 @@ async function init() {
     fragmentStatus.textContent = `Unable to load fragments: ${err.message}`;
   }
 
+  // Show the textbox only once a type is chosen
+  typeSelect.addEventListener('change', () => {
+    inputArea.hidden = !typeSelect.value;
+  });
+
+  // Drag and drop a file onto the textbox
+  fragmentText.addEventListener('dragover', (e) => {
+    e.preventDefault(); // required, or the drop event never fires
+    fragmentText.classList.add('drag-over');
+  });
+  fragmentText.addEventListener('dragleave', () => {
+    fragmentText.classList.remove('drag-over');
+  });
+  fragmentText.addEventListener('drop', async (e) => {
+    e.preventDefault(); // stops the browser from opening the file
+    fragmentText.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    fragmentText.value = await file.text();
+    // If the file's type matches a dropdown option (e.g. a .json file), select it
+    if ([...typeSelect.options].some((o) => o.value === file.type)) {
+      typeSelect.value = file.type;
+    }
+  });
+
   fragmentForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const submitButton = fragmentForm.querySelector('button[type="submit"]');
+    const submitButton = fragmentForm.querySelector('#create-fragment');
     submitButton.disabled = true;
     fragmentStatus.textContent = 'Creating fragment...';
 
     try {
-      const created = await createUserFragment(user, fragmentText.value);
+      const created = await createUserFragment(user, typeSelect.value, fragmentText.value);
       fragmentForm.reset();
 
       try {

@@ -17,16 +17,30 @@
     <section hidden id="user">
         <h2>Hello <span class="username"></span>!</h2>
         <form id="create-fragment-form">
-            <label for="fragment-text">Create a text fragment</label>
-            <textarea id="fragment-text" name="text" rows="5" required></textarea>
-            <button type="submit">Create fragment</button>
+            <label for="fragment-type">Select content type</label>
+            <select id="fragment-type" required>
+                <option value="" selected disabled>Select a type...</option>
+                <option value="text/plain">text/plain</option>
+                <option value="text/markdown">text/markdown</option>
+                <option value="text/html">text/html</option>
+                <option value="text/csv">text/csv</option>
+                <option value="application/json">application/json</option>
+            </select>
+
+            <div id="fragment-input" hidden>
+                <textarea id="fragment-text" name="text" rows="8" cols="50" required
+                    placeholder="Type content here, or drop a file onto this box"></textarea>
+                <button id="create-fragment" type="submit">Create Fragment</button>
+            </div>
+
+            <!-- <textarea id="fragment-text" name="text" rows="5" required></textarea>
+            <button id="create-fragment" type="submit">Create fragment</button>
+            <p id="fragment-status" role="status" aria-live="polite"></p> -->
             <p id="fragment-status" role="status" aria-live="polite"></p>
         </form>
     </section>
 
     <button id="signOut">Log out</button>
-
-
 
 </body>
 
