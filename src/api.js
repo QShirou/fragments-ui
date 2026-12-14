@@ -1,8 +1,20 @@
 // src/api.js
 
 // Fragments microservice API to use, defaults to localhost:8080 if not set in env
-    const apiUrl = process.env.API_URL || 'http://localhost:8080';
-    //const apiUrl = 'http://localhost:8080';
+  const apiUrl = process.env.API_URL || 'http://localhost:8080';
+  //const apiUrl = 'http://localhost:8080';
+
+// Turn an error response into an Error carrying the server's message
+async function errorFrom(res) {
+  let message = `${res.status} ${res.statusText}`;
+  try {
+    const body = await res.json();
+    if (body?.error?.message) message = body.error.message;
+  } catch {
+    // no JSON body, keep the default message
+  }
+  return new Error(message);
+}
 
 /**
  * Get the user's fragments. Pass { expand: true } to get full metadata
@@ -52,4 +64,35 @@ export async function getFragmentAs(user, id, accept = 'text/html') {
     throw new Error(`${res.status} ${res.statusText}`);
   }
   return res.text();
+}
+
+export async function getFragmentData(user, id) {
+  const fragmentUrl = new URL(`/v1/fragments/${encodeURIComponent(id)}`, apiUrl);
+  const res = await fetch(fragmentUrl, {
+    headers: user.authorizationHeaders(),
+  });
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`);
+  }
+  return res.blob();
+}
+
+export async function updateUserFragment(user, id, type, content) {
+  const fragmentUrl = new URL(`/v1/fragments/${encodeURIComponent(id)}`, apiUrl);
+  const res = await fetch(fragmentUrl, {
+    method: 'PUT',
+    headers: user.authorizationHeaders(type), // the type must match the stored type
+    body: content,
+  });
+  if (!res.ok) throw await errorFrom(res);
+  return res.json();
+}
+
+export async function deleteUserFragment(user, id) {
+  const fragmentUrl = new URL(`/v1/fragments/${encodeURIComponent(id)}`, apiUrl);
+  const res = await fetch(fragmentUrl, {
+    method: 'DELETE',
+    headers: user.authorizationHeaders(),
+  });
+  if (!res.ok) throw await errorFrom(res);
 }
