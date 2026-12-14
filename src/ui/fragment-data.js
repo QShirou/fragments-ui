@@ -3,9 +3,8 @@
 import { getFragmentData } from '../api';
 import { MAX_PREVIEW_CHARS } from '../constants';
 
-// Fetch a fragment's data and display it inside `container`.
-export async function showFragmentData(container, user, fragment) {
-  const blob = await getFragmentData(user, fragment.id);
+// Display a Blob of fragment data (as a picture or as text) inside `container`.
+export async function renderBlob(container, blob, fragment) {
   container.replaceChildren();
 
   // Images: show them as a picture
@@ -44,4 +43,10 @@ export async function showFragmentData(container, user, fragment) {
     small.textContent = note;
     container.append(small);
   }
+}
+
+// Fetch a fragment's current data and display it inside `container`.
+export async function showFragmentData(container, user, fragment) {
+  const blob = await getFragmentData(user, fragment.id);
+  await renderBlob(container, blob, fragment);
 }

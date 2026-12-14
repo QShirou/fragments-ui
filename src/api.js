@@ -96,3 +96,34 @@ export async function deleteUserFragment(user, id) {
   });
   if (!res.ok) throw await errorFrom(res);
 }
+
+export async function getFragmentVersions(user, id) {
+  const url = new URL(`/v1/fragments/${encodeURIComponent(id)}/versions`, apiUrl);
+  const res = await fetch(url, { headers: user.authorizationHeaders() });
+  if (!res.ok) throw await errorFrom(res);
+  const body = await res.json();
+  return body.versions;
+}
+
+export async function getFragmentVersionData(user, id, version) {
+  const url = new URL(
+    `/v1/fragments/${encodeURIComponent(id)}/versions/${encodeURIComponent(version)}`,
+    apiUrl
+  );
+  const res = await fetch(url, { headers: user.authorizationHeaders() });
+  if (!res.ok) throw await errorFrom(res);
+  return res.blob();
+}
+
+export async function restoreFragmentVersion(user, id, version) {
+  const url = new URL(
+    `/v1/fragments/${encodeURIComponent(id)}/versions/${encodeURIComponent(version)}/restore`,
+    apiUrl
+  );
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: user.authorizationHeaders(),
+  });
+  if (!res.ok) throw await errorFrom(res);
+  return res.json();
+}

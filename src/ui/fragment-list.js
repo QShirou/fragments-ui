@@ -3,6 +3,7 @@
 import { deleteUserFragment } from '../api';
 import { showFragmentData } from './fragment-data';
 import { openTextEditor, openImageEditor } from './editors';
+import { createVersionsSection } from './versions';
 
 // Render the user's fragments inside `container`.
 // `refresh(openId)` reloads the list; `openId` keeps one fragment expanded.
@@ -45,7 +46,9 @@ export function renderFragments(container, fragments, user, refresh, openId) {
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
 
-    details.append(summary, dataLabel, dataBox, metaLabel, metaPre, actions, editor, status);
+    const versionsSection = createVersionsSection({ user, fragment, refresh });
+
+    details.append(summary, dataLabel, dataBox, versionsSection, metaLabel, metaPre, actions, editor, status);
     container.append(details);
 
     editBtn.onclick = async () => {
