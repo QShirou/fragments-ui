@@ -25,9 +25,17 @@
                 <option value="text/html">text/html</option>
                 <option value="text/csv">text/csv</option>
                 <option value="application/json">application/json</option>
+                <option value="application/yaml">application/yaml</option>
+                <option value="image/png">image/png</option>
+                <option value="image/jpeg">image/jpeg</option>
+                <option value="image/webp">image/webp</option>
+                <option value="image/avif">image/avif</option>
+                <option value="image/gif">image/gif</option>
             </select>
 
             <div id="fragment-input" hidden>
+                <input type="file" id="fragment-file" accept="image/*,.txt,.md,.html,.csv,.json,.yaml,.yml">
+                <img id="file-preview" alt="Selected image preview" style="max-width: 100%; max-height: 240px" hidden>
                 <textarea id="fragment-text" name="text" rows="8" cols="50" required
                     placeholder="Type content here, or drop a file onto this box"></textarea>
                 <button id="create-fragment" type="submit">Create Fragment</button>
