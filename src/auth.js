@@ -54,15 +54,11 @@ export async function getUser() {
   return user ? formatUser(user) : null;
 }
 
-// I added the logout uri manually on Cognito so it would accept the redirect after hitting logout. It's still a little buggy.
 export async function signOut() {
   await userManager.removeUser();
 
-  const clientId = process.env.AWS_COGNITO_CLIENT_ID;
-  const logoutUri = process.env.OAUTH_SIGN_OUT_REDIRECT_URL;
-  const cognitoDomain = process.env.AWS_COGNITO_DOMAIN;
-
-  window.location.href =
-    `${cognitoDomain}/logout?client_id=${clientId}` +
-    `&logout_uri=${encodeURIComponent(logoutUri)}`;
-}
+    const clientId = process.env.AWS_COGNITO_CLIENT_ID;
+    const logoutUri = process.env.OAUTH_SIGN_OUT_REDIRECT_URL;
+    const cognitoDomain = "https://us-east-1r8ygqoocl.auth.us-east-1.amazoncognito.com";
+    window.location.href = `${cognitoDomain}/logout?client_id=${clientId}&logout_uri=${encodeURIComponent(logoutUri)}`;
+};
