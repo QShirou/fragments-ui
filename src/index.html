@@ -53,12 +53,21 @@
     <hr>
 
     <section hidden id="convert-section">
-        <h3>Convert Markdown to HTML</h3>
-        <input type="text" id="convert-id" placeholder="Fragment ID" size="40" />
-        <button type="button" id="convert-btn">Convert to HTML</button>
-        <p id="convert-status"></p>
-        <pre id="convert-output"></pre> <!--Display raw converted HTML text-->
-        <iframe id="convert-preview" sandbox title="HTML preview" hidden></iframe>
+        <h3>Convert a fragment</h3>
+
+        <label for="convert-fragment">Fragment</label>
+        <select id="convert-fragment"></select>
+
+        <label for="convert-target">Convert to</label>
+        <select id="convert-target" disabled></select>
+
+        <button type="button" id="convert-btn" disabled>Convert</button>
+        <p id="convert-status" role="status" aria-live="polite"></p>
+
+        <div id="convert-result" hidden>
+            <div id="convert-output"></div>
+            <button type="button" id="convert-save">Save as new fragment</button>
+        </div>
     </section>
 
     <hr>

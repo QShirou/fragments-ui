@@ -31,6 +31,7 @@ async function init() {
   async function refreshList(openId) {
     const result = await getUserFragments(user, { expand: true });
     renderFragments(fragmentList, result.fragments, user, refreshList, openId);
+    converter.update(result.fragments);
     return result.fragments;
   }
 
@@ -44,7 +45,7 @@ async function init() {
 
   // Set up the create form and the converter
   setupUploadForm({ user, refreshList });
-  setupConverter({ user });
+  const converter = setupConverter({ user, refreshList });
 
   // Load the user's fragments
   fragmentList.textContent = 'Loading fragments...';

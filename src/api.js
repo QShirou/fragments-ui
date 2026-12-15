@@ -66,6 +66,15 @@ export async function getFragmentAs(user, id, accept = 'text/html') {
   return res.text();
 }
 
+export async function getFragmentBlobAs(user, id, accept) {
+  const fragmentUrl = new URL(`/v1/fragments/${encodeURIComponent(id)}`, apiUrl);
+  const res = await fetch(fragmentUrl, {
+    headers: { ...user.authorizationHeaders(), Accept: accept },
+  });
+  if (!res.ok) throw await errorFrom(res);
+  return res.blob();
+}
+
 export async function getFragmentData(user, id) {
   const fragmentUrl = new URL(`/v1/fragments/${encodeURIComponent(id)}`, apiUrl);
   const res = await fetch(fragmentUrl, {
